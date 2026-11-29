@@ -7,6 +7,8 @@ This repository hosts the *DepthDash* speedrun, in which we (collaboratively|com
 
 The data, backbone, init and optimizer are frozen. A submission changes only the residual path, with system and kernel optimizations allowed, and picks its step count and learning rate.
 
+![DepthDash: same angle for everyone, hit the pig with the least power](assets/teaser-animated.svg)
+
 ## Tracks
 
 Every track has nearly the same backbone (12·L·d² = 85–88M parameters, FineWeb, GPT-2 tokens, 524,288 tokens/step,
