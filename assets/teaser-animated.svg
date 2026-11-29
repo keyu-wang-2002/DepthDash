@@ -144,6 +144,7 @@
 <path d="M 1380 522 l 4 -7 l 4 7" fill="#8fc343"/>
 <path d="M 1390 522 l 4 -9 l 4 9" fill="#8fc343"/>
 <line x1="537.0" y1="388.0" x2="702.0" y2="388.0" stroke="#9aa5a8" stroke-width="2" stroke-dasharray="3 4"/>
+<line x1="529.4" y1="364.5" x2="662.8" y2="267.5" stroke="#9aa5a8" stroke-width="2" stroke-dasharray="3 4"/>
 <path d="M 627.0 388.0 A 130 130 0 0 0 602.2 311.6" fill="none" stroke="#2f7470" stroke-width="3"/>
 <text x="639.0" y="364.0" text-anchor="start" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#2f7470" stroke="#ffffff" stroke-width="7.0" paint-order="stroke" stroke-linejoin="round">θ</text>
 <text x="567.0" y="432.0" text-anchor="start" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" fill="#2f7470" stroke="#ffffff" stroke-width="4.8" paint-order="stroke" stroke-linejoin="round">fixed: aspect ratio = 18.3</text>
