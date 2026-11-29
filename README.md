@@ -1,9 +1,9 @@
 # DepthDash
 
 
-This repository hosts the *DepthDash* speedrun, in which we (collaboratively|competitively) search for the fastest residual connection design to use 8 NVIDIA H100 GPUs to train a *deep-narrow* language model that attains targeted cross-entropy loss on the FineWeb validation set.
+This repository hosts the *DepthDash* speedrun, in which we (collaboratively|competitively) search for the fastest residual connection design (Track 1&2) and architecture-optimiser co-design (Track 3) to use 8 NVIDIA H100 GPUs to train a *deep-narrow* language model that attains targeted cross-entropy loss on the FineWeb validation set.
 
-[DepthBench](https://arxiv.org/abs/2609.32534) shows that depth can serve as a scaling axis if your residuals let it be. So we build DepthDash on the [Modded-NanoGPT speedrun](https://github.com/KellerJordan/modded-nanogpt), with timing conventions from [Parameter Golf](https://github.com/openai/parameter-golf), but with a much more deeper and narrower backbone.
+[DepthBench](https://arxiv.org/abs/2609.32534) shows that depth scalability are not universal w.r.t. different residual connection designs. So we build DepthDash on the [Modded-NanoGPT speedrun](https://github.com/KellerJordan/modded-nanogpt), with timing conventions from [Parameter Golf](https://github.com/openai/parameter-golf), but with a much more deeper and narrower backbone.
 
 The data, backbone, init and optimizer are frozen. A submission changes only the residual path, with system and kernel optimizations allowed, and picks its step count and learning rate.
 
@@ -11,10 +11,9 @@ The data, backbone, init and optimizer are frozen. A submission changes only the
 
 ## Tracks
 
-Every track has nearly the same backbone (12·L·d² = 85–88M parameters, FineWeb, GPT-2 tokens, 524,288 tokens/step,
-sequence length 1024). The tracks differ only in aspect ratio d/L. `reference` is the setting used in Modded-NanoGPT.
+Every track has nearly the same backbone. The tracks differ only in aspect ratio d/L. `reference` is the setting used in Modded-NanoGPT.
 Tracks 1 and 2 change only the residual connections. Track 3 keeps the deep backbone and target, but otherwise,
-like Modded-NanoGPT's main track, anything goes within a 5% parameter budget, and yes, optimizer co-design is allowed (see [Rules](#rules)).
+like Modded-NanoGPT's main track, anything goes within a 5% parameter budget (modification in attn, ffn, optimization, utilization of KV Cache, etc.) (see [Rules](#rules)).
 
 | Track | Shape | Aspect ratio | Heads × dim | Backbone | Total | Target val loss |
 | - | - | - | - | - | - | - |
