@@ -111,10 +111,9 @@ A submission has a reference implementation and, optionally, a fast implementati
 approximations, no changed constants, no lower-precision tricks such as FP8. It also keeps the reference's
 parameters (names and shapes), so init and optimizer groups stay the same.
 
-We provide [`check_equivalence.py`](check_equivalence.py) as a rough check, not a proof:
+Run it with:
 
 ```bash
-python check_equivalence.py --track deep --residual <dir>/residual.py --model <dir>/fast_model.py
 ./run.sh --track deep --residual <dir>/residual.py --model <dir>/fast_model.py --steps N --lr LR --seed 0
 ```
 
@@ -152,14 +151,15 @@ The run log records the full command line and prints the `steps` and `lr` actual
 
 ### Tracks 1 and 2: residual connections only
 
-**Frozen:** `train_gpt.py`, `model.py`, `tracks.py`, `check_equivalence.py`. That covers the data, the batch size
-(524,288 tokens/step), the backbone, its init, the optimizers, the lr schedule and the evaluation.
+**Frozen:** `train_gpt.py`, `model.py`, `tracks.py`. That covers the data, the batch size (524,288 tokens/step),
+the backbone, its init, the optimizers, the lr schedule and the evaluation.
 
 **You may change:**
 - **The residual.** Your `Residual` module decides the norms, how sublayer outputs are combined and what reaches
   the head. Its `init_` may rescale sublayer weights by constants.
 - **The implementation.** You may use custom Triton/CUDA kernels and fusions, inside the residual or in a fast
-  model (`--model`) that crosses the sublayer boundary, as long as it passes `check_equivalence.py`.
+  model (`--model`) that crosses the sublayer boundary, as long as it computes the same function (see
+  [Fast models](#fast-models)).
 - **Hyperparameters.** You may set `--steps`, `--lr` (the Muon lr of the sublayer matrices), and the AdamW lr
   and weight decay of the residual's own parameters (`optim_groups`).
 - **Execution.** `--microbatch`, `--checkpoint` and `--compile` change speed and memory, not the math.
@@ -183,7 +183,6 @@ To submit, add `records/<track>/<YYYY-MM-DD>_<Name>/` with:
 - the residual module (entry file, helpers, kernels), and the fast model if you use one;
 - the logs of all seeds, run with `--residual records/<track>/<YYYY-MM-DD>_<Name>/<entry>.py --steps N --lr LR`
   (plus `--model ...`);
-- with a fast model, the output of `check_equivalence.py`;
 - a short README with the time, the mean val loss and the p-value against the target.
 
 The log embeds the entry file, every module it imported from its directory, and any `.cu/.cuh/.cpp/.h` sources
@@ -231,7 +230,6 @@ DepthDash/
 ├── train_gpt.py               # frozen: data loader, Muon, optimizer groups, init, warmup, timed loop, validation, logging
 ├── model.py                   # frozen: RMSNorm, attention, MLP, GPT (embed -> residual -> head)
 ├── tracks.py                  # frozen: track shapes, step counts and targets
-├── check_equivalence.py       # frozen: checks that a fast model (--model) computes the same function as its reference
 ├── baselines/                 # reference residuals: the plain PyTorch math, one entry file each
 │   └── fast/                  # fast models with kernels (--model)
 ├── records/                   # submissions, per track

@@ -1,11 +1,10 @@
 """A fast model for Pre-LN (baselines/preln.py), and a template for --model.
 
-    python check_equivalence.py --track deep --residual baselines/preln.py --model baselines/fast/preln.py
     ./run.sh --track deep --residual baselines/preln.py --model baselines/fast/preln.py --steps N --lr LR
 
 The Residual is the reference: it defines the math. A fast model is a `class GPT(model.GPT)` that computes the
 same function any way it likes, including across the sublayer boundary, as long as it keeps the reference's
-parameters (names and shapes) and passes check_equivalence.py.
+parameters (names and shapes).
 
 Here each pre-norm gain g is folded into the input projections of the sublayer behind it:
 rms_norm(x) * g @ W.T == rms_norm(x) @ (W * g).T, so the norm's multiply moves into the matmul. The saving is

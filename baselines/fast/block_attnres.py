@@ -1,7 +1,5 @@
 """Fast model for Block AttnRes (baselines/block_attnres.py): each read, and the pre-norm of the sublayer behind
 it, run as one fused Triton kernel (attnres_kernel.py, from DepthBench). CUDA only.
-
-    python check_equivalence.py --track deep --residual baselines/block_attnres.py --model baselines/fast/block_attnres.py
 """
 import torch
 

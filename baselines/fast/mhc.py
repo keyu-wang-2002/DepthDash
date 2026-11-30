@@ -1,7 +1,5 @@
 """Fast model for mHC (baselines/mhc.py): each connection runs as Liger-Kernel's fused Triton mHC kernels
 (coefficients + Sinkhorn, read, write), as in DepthBench. CUDA only; needs liger-kernel (requirements.txt).
-
-    python check_equivalence.py --track deep --residual baselines/mhc.py --model baselines/fast/mhc.py
 """
 from liger_kernel.transformers.functional import liger_mhc_coeffs, liger_mhc_post_res, liger_mhc_pre
 

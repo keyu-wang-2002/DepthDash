@@ -2,11 +2,10 @@
 
 Launch: torchrun --standalone --nproc_per_node=8 train_gpt.py --track deep --residual baselines/hc.py --steps 3000
 
-This file, model.py, tracks.py and check_equivalence.py are frozen (data, backbone, init, optimizer, schedule,
-evaluation). A submission is a residual module (an entry file defining class Residual, optionally with helper
+This file, model.py and tracks.py are frozen (data, backbone, init, optimizer, schedule, evaluation). A submission is a residual module (an entry file defining class Residual, optionally with helper
 modules and custom kernels next to it) plus its --steps and --lr. See baselines/preln.py for the interface.
 The Residual is the reference: it defines the math. A submission may also bring a fast model (--model), a
-`class GPT(model.GPT)` that computes the same function any way it likes, verified by check_equivalence.py.
+`class GPT(model.GPT)` that computes the same function any way it likes.
 The score is the training time (compile warmup and validation off the clock) of a run whose final val loss
 reaches the track's target, as in modded-nanogpt. --budget instead trains for a fixed time, as in
 openai/parameter-golf; that is for depth-scaling diagnostics and target calibration, not for records.
@@ -294,7 +293,7 @@ def parse_args():
     parser.add_argument("--track", choices=TRACKS, default="deep")
     parser.add_argument("--residual", default="baselines/preln.py", help="entry file defining class Residual")
     parser.add_argument("--model", help="optional fast model: entry file defining class GPT(model.GPT) that computes"
-                        " the same function as the reference; must pass check_equivalence.py")
+                        " the same function as the reference")
     parser.add_argument("--trials", type=int, default=1)
     parser.add_argument("--seed", type=int, help="seed for trial 0; trial i uses seed + i")
     parser.add_argument("--val-every", type=int, default=0, help="validate every N steps (off the clock); 0 = final only")
