@@ -29,7 +29,12 @@ like Modded-NanoGPT's main track, anything goes within a 5% parameter budget (mo
 
 | # | Time | Val loss (mean, n) | Steps | Residual | Date | Log | Contributors |
 | - | - | - | - | - | - | - | - |
-| 1 | 596.9 s | 3.3348 (5) | 2850 | Pre-LN | 2026-11-27 | [log](records/deep/2026-11-27_PreLN/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
+| 1 | 512.6 s | 3.3325 (5) | 2500 | Static 2-stream HC | 2026-12-02 | [log](records/deep/2026-12-02_StaticHC2/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
+| 2 | 596.9 s | 3.3348 (5) | 2850 | Pre-LN | 2026-11-27 | [log](records/deep/2026-11-27_PreLN/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
+
+Static 2-stream HC runs on torch 2.11 with whole-model compile, Pre-LN on torch 2.10 with `--compile sublayer`;
+on the same torch 2.11 stack Pre-LN takes 531.8 s (seed 0). Static 2-stream HC's mean is below the target at
+p ≈ 0.017 (n = 5), above the p < 0.01 the rules ask for; see its README.
 
 ### Track 2: extreme_deep (L48 d384)
 
