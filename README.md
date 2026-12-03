@@ -41,7 +41,8 @@ like Modded-NanoGPT's main track, anything goes within a 5% parameter budget (mo
 
 | # | Time | Val loss (mean, n) | Steps | Description | Date | Log | Contributors |
 | - | - | - | - | - | - | - | - |
-| 1 | 596.9 s | 3.3348 (5) | 2850 | Pre-LN | 2026-11-27 | [log](records/deep/2026-11-27_PreLN/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
+| 1 | 512.6 s | 3.3325 (5) | 2500 | Static 2-stream HC | 2026-12-02 | [log](records/deep/2026-12-02_StaticHC2/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
+| 2 | 596.9 s | 3.3348 (5) | 2850 | Pre-LN | 2026-11-27 | [log](records/deep/2026-11-27_PreLN/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
 
 ## Quickstart
 
