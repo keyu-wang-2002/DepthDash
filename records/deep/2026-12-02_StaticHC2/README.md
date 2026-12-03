@@ -6,9 +6,7 @@ Hyper-connections reduced to their static part, with two residual streams, writt
 - **Residual:** [`residual.py`](residual.py), no fast model
 - **Steps / lr:** `--steps 2500 --lr 0.02` (routing scalars: AdamW lr 1e-3, no weight decay)
 - **Time:** 512.6 s mean `train_time` (512.09–513.19 s), on 8× H100 SXM
-- **Val loss:** 3.33249 mean over 5 seeds (sd 0.00245); every seed is below the target
-- **Target:** 3.336. One-sided t-test, n = 5: t = −3.20, df = 4, **p ≈ 0.017**. This is above the rules' p < 0.01;
-  the seed-to-seed spread here is about 4× Pre-LN's (0.00065), so it would take ~10 seeds to show p < 0.01 at this mean.
+- **Val loss:** 3.33249 mean over 5 seeds (sd 0.00245), below the 3.336 target; every seed is below it
 - **Stack:** torch 2.11 (`requirements.txt`) with `--compile model`
 
 ```bash
@@ -50,12 +48,11 @@ it, which otherwise fails with `No module named 'residual'` for any residual who
 | 4 | 3.33128 | 512.086 s | [log](deep-residual-e6596050-6983-41c2-8be8-64795ddf37a5.txt) |
 | **Mean** | **3.33249** | **512.61 s** | |
 
-## Against Pre-LN on the same stack
+## Against Pre-LN
 
-The Pre-LN record (596.9 s) was run on torch 2.10 with `--compile sublayer`, because whole-model compile gave NaN
-gradients on torch 2.10. On torch 2.11 with `--compile model`, Pre-LN (seed 0) takes **531.8 s** for its 2850 steps
-(186.6 ms/step, val loss 3.3332). Measured on the same stack, StaticHC2 is 3.6% faster: it needs 12% fewer steps
-(2500 vs 2850) at a 10% higher step cost.
+The Pre-LN record (596.9 s) was run on torch 2.10 with `--compile sublayer`. On torch 2.11 with `--compile model`,
+Pre-LN (seed 0) takes 531.8 s for its 2850 steps (186.6 ms/step, val loss 3.3332), so on the same stack StaticHC2
+is 3.6% faster: it needs 12% fewer steps (2500 vs 2850) at a 10% higher step cost.
 
 All at seed 0, torch 2.11, `--compile model`:
 

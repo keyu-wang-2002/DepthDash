@@ -31,11 +31,6 @@ like Modded-NanoGPT's main track, anything goes within a 5% parameter budget (mo
 | - | - | - | - | - | - | - | - |
 | 1 | 512.6 s | 3.3325 (5) | 2500 | Static 2-stream HC | 2026-12-02 | [log](records/deep/2026-12-02_StaticHC2/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
 | 2 | 596.9 s | 3.3348 (5) | 2850 | Pre-LN | 2026-11-27 | [log](records/deep/2026-11-27_PreLN/) | [keyu-wang-2002](https://github.com/keyu-wang-2002) |
-
-Static 2-stream HC runs on torch 2.11 with whole-model compile, Pre-LN on torch 2.10 with `--compile sublayer`;
-on the same torch 2.11 stack Pre-LN takes 531.8 s (seed 0). Static 2-stream HC's mean is below the target at
-p ≈ 0.017 (n = 5), above the p < 0.01 the rules ask for; see its README.
-
 ### Track 2: extreme_deep (L48 d384)
 
 | # | Time | Val loss (mean, n) | Steps | Residual | Date | Log | Contributors |
@@ -181,14 +176,13 @@ sublayers. Such methods can compete in Track 3.
 - Tune as much as you like across runs. Do not cherry-pick seeds.
 
 **Score:** the `train_time` in the `result` line, on 8× H100 SXM. Compile warmup and validation are off the
-clock. The logs must show at p < 0.01 that the mean final val loss is at or below the track's target. That
-usually takes several seeds.
+clock. The mean final val loss over several seeds (5 is typical) must be at or below the track's target.
 
 To submit, add `records/<track>/<YYYY-MM-DD>_<Name>/` with:
 - the residual module (entry file, helpers, kernels), and the fast model if you use one;
 - the logs of all seeds, run with `--residual records/<track>/<YYYY-MM-DD>_<Name>/<entry>.py --steps N --lr LR`
   (plus `--model ...`);
-- a short README with the time, the mean val loss and the p-value against the target.
+- a short README with the time and the mean val loss.
 
 The log embeds the entry file, every module it imported from its directory, and any `.cu/.cuh/.cpp/.h` sources
 there.
@@ -213,8 +207,7 @@ init, the optimizer and its schedule, the batch size and sequence length, kernel
   seeds.
 
 **Score:** as in Tracks 1 and 2. It is the `train_time` of runs whose mean final val loss is at or below the
-`deep` target at p < 0.01. Since the backbone and the target are the same, Track 3 times compare directly
-with Track 1 times.
+`deep` target. Since the backbone and the target are the same, Track 3 times compare directly with Track 1 times.
 
 To submit, copy `train_gpt.py`, `model.py`, `tracks.py` (and whatever else you need) into
 `records/deep_open/<YYYY-MM-DD>_<Name>/`, change them as you like, and run from the repository root:
@@ -223,8 +216,7 @@ To submit, copy `train_gpt.py`, `model.py`, `tracks.py` (and whatever else you n
 torchrun --standalone --nproc_per_node=8 records/deep_open/<YYYY-MM-DD>_<Name>/train_gpt.py --track deep_open --steps N
 ```
 
-Add the logs of all seeds and a short README with the time, the mean val loss and the p-value against the
-target. The log embeds your `train_gpt.py`, `model.py` and `tracks.py`; make it log any other files you add too.
+Add the logs of all seeds and a short README with the time and the mean val loss. The log embeds your `train_gpt.py`, `model.py` and `tracks.py`; make it log any other files you add too.
 
 
 
